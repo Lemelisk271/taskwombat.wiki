@@ -1,1 +1,1 @@
-![taskWombat](https://github.com/Lemelisk271/taskwombat/assets/128422759/365c9a59-8433-4b64-8cc7-a9ec34073d58)
+![taskWombat](https://github.com/Lemelisk271/taskwombat/assets/128422759/fbd8f581-458d-4120-bdc9-f7ab4f4303a3)
