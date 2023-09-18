@@ -339,7 +339,7 @@ Updates the user's information and returns the new information
 - Successful Response
   - Status Code: 201
   - Headers:
-    -Content-Type: application/json
+    - Content-Type: application/json
   - Body:
     ```json
     {
@@ -485,3 +485,308 @@ Returns the availability of a single Tasker by Id.
     ```
 
 ## Appointments
+
+### Edit Appointment
+
+Edits an Appointment Based on the Appointment's ID
+
+- Require Authentication: true,
+- Request
+  - Method: PUT
+  - URL: /api/appointments/:apptId
+  - Headers
+    - Content-Type: application/json
+  - Body
+    ```json
+    {
+      "start": "2023-09-19T15:00:00.000Z",
+      "end": "2023-09-19T18:00:00.000Z",
+      "task": "Description of the task",
+      "taskerId": 1,
+      "userId": 1,
+      "categoryId": 1
+    }
+    ```
+
+- Successful Response
+  - Status Code: 201
+  - Headers
+    - Content-Type: application/json
+  - Body
+    ```json
+    {
+      "id": 1,
+      "start": "2023-09-19T15:00:00.000Z",
+      "end": "2023-09-19T18:00:00.000Z",
+      "task": "Description of the task",
+      "taskerId": 1,
+      "userId": 1,
+      "categoryId": 1
+    }
+    ```
+
+### Delete Appointment
+
+Allows a user to Delete an Appointment by ID
+
+- Require Authentication: true
+- Request
+  - Method: DELETE
+  - URL: /api/appointments/:apptID
+  - Body: none
+
+- Successful Response
+  - Status Code: 200
+  - Headers
+    - Content-Type: application/json
+  - Body
+    ```json
+    {
+      "message": "Successfully Deleted"
+    }
+    ```
+
+### Create Appointment
+
+Allows User to Create a new Appointment and Returns the new Appointment
+
+- Require Authentication: true
+- Request
+  - Method: POST
+  - URL /api/appointments/
+  - Headers
+    - Content-Type: application/json
+  - Body
+    ```json
+    {
+      "start": "2023-10-19T15:00:00.000Z",
+      "end": "2023-10-19T18:00:00.000Z",
+      "task": "Description of the task",
+      "taskerId": 18,
+      "userId": 7,
+      "categoryId": 14
+    }
+    ```
+
+- Successful Response
+  - Status Code: 201
+  - Headers
+    - Content-Type: application/json
+  - Body
+    ```json
+    {
+      "id": 23,
+      "start": "2023-10-19T15:00:00.000Z",
+      "end": "2023-10-19T18:00:00.000Z",
+      "task": "Description of the task",
+      "taskerId": 18,
+      "userId": 7,
+      "categoryId": 14
+    }
+    ```
+
+## Categories
+
+### Get all Categories
+
+Returns all of the Categories and Their Subcategories
+
+- Requires Authentication: false
+- Request
+  - Method: GET
+  - URL: /api/categories
+  - Body: None
+
+- Successful Response
+  - Status Code: 200
+  - Headers
+    - Content-Type: application/json
+  - Body
+    ```json
+    [
+      {
+        "id": 1,
+        "category": "Handyman",
+        "about": "Hire a Tasker for help around the house",
+        "url": "https://www.example.com/image12.png",
+        "Subcategories": [
+          {
+            "id": 121,
+            "subcategory": "Baby Proofing"
+          }
+        ]
+      }
+    ]
+    ```
+
+### Get Category by ID
+
+Returns a Category by ID and Includes all Taskers Associated With That Category
+
+- Requires Authentication: false
+- Request
+  - Method: GET
+  - URL: /api/categories/:categoryId
+  - Body: None
+
+- Successful Response
+  - Status Code: 200
+  - Headers
+    - Content-Type: application/json
+  - Body
+    ```json
+    {
+      "id": 1,
+      "category": "Handyman",
+      "about": "Hire a Tasker for help around the house",
+      "url": "https://www.example.com/image12.png",
+      "Subcategories": [
+        {
+          "id": 2,
+          "subcategory": "Home Repair"
+        }
+      ],
+      "Taskers": [
+        {
+          "id": 38,
+          "firstName": "Itzel",
+          "lastName": "Okuneva",
+          "about": "About this tasker",
+          "zipCode": "98692",
+          "profileImage": "https://www.example.com/image8.png",
+          "email": "Itzel3@hotmail.com",
+          "phone": "9530448533",
+          "TaskerCategories": {
+            "rate": 30.18
+          },
+          "Reviews": [
+            {
+              "id": 76,
+              "review": "Review text",
+              "stars": 4,
+              "date": "2023-07-22",
+              "appointmentId": 226,
+              "userId": 13,
+              "taskerId": 38,
+              "categoryId": 1
+            }
+          ],
+          "Appointments": [
+            {
+              "id": 7,
+              "start": "2023-11-20T02:00:00.000Z",
+              "end": "2023-11-20T03:00:00.000Z",
+              "task": "Task description",
+              "taskerId": 38,
+              "userId": 1,
+              "categoryId": 1
+            }
+          ]
+        }
+      ]
+    }
+    ```
+
+## Reviews
+
+### Edit Review
+
+Edits an Existing Review Based on That Review's ID
+
+- Requires Authentication: true
+- Request
+  - Method: PUT
+  - URL: /api/reviews/:reviewId
+  - Headers
+    - Content-Type: application/json
+  - Body
+    ```json
+    {
+      "review": "Review text",
+      "stars": 3,
+      "date": "2023-09-18",
+      "appointmentId": 23,
+      "userId": 14,
+      "taskerId": 26,
+      "categoryId": 7
+    }
+    ```
+- Successful Response
+  - Status Code: 201
+  - Headers
+    - Content-Type: application/json
+  - Body
+    ```json
+    {
+      "id": 33,
+      "review": "Review text",
+      "stars": 3,
+      "date": "2023-09-18",
+      "appointmentId": 23,
+      "userId": 14,
+      "taskerId": 26,
+      "categoryId": 7
+    }
+    ```
+
+### Delete Review
+
+Deletes a Review Based on it's ID
+
+- Require Authentication: true
+- Request
+  - Method: DELETE
+  - URL: /api/reviews/:reviewId
+  - Body: None
+
+- Successful Response
+  - Status Code: 200
+  - Headers
+    - Content-Type: application/json
+  - Body
+    ```json
+    {
+      "message": "Successfully Deleted"
+    }
+    ```
+
+### Create Review
+
+Creates a new Review and Returns That Review
+
+- Require Authentication: true,
+- Request
+  - Method: POST
+  - URL: /api/reviews
+  - Headers
+    - Content-Type: application/json
+  - Body
+    ```json
+    {
+      "review": "Review text",
+      "stars": 4,
+      "date": "2023-08-18",
+      "appointmentId": 42,
+      "userId": 4,
+      "taskerId": 6,
+      "categoryId": 10
+    }
+    ```
+
+- Successful Response
+  - Status Code: 201
+  - Headers
+    - Content-Type: application/json
+  - Body
+    ```json
+    {
+      "id": 83,
+      "review": "Review text",
+      "stars": 4,
+      "date": "2023-08-18",
+      "appointmentId": 42,
+      "userId": 4,
+      "taskerId": 6,
+      "categoryId": 10
+    }
+    ```
